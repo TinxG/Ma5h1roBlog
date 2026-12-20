@@ -1,72 +1,80 @@
-// Like Button - Inject into existing card-info-btn
+// Like Button - Server-side counter
 (function() {
   'use strict';
   
+  // API endpoint: use relative path on main domain, absolute on GitHub Pages
+  var API_URL = location.hostname === 'tinxg.github.io'
+    ? 'https://www.ma5h1ro.site/api/likes'
+    : '/api/likes';
+  
   function initLikeButton() {
-    // Find the button by ID
     var button = document.getElementById('card-info-btn');
     if (!button) {
-      console.log('[Like Button] button not found, retrying...');
+      console.log('[Like Button] button not found');
       return false;
     }
     
-    // Check if already initialized
     if (button.getAttribute('data-like-initialized')) {
       return true;
     }
     
-    // Get like count from localStorage
-    var likeCount = parseInt(localStorage.getItem('blog_total_likes') || '0');
-    
-    // Mark as initialized
     button.setAttribute('data-like-initialized', 'true');
     
-    // Update button styles
+    // Style the button
     button.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; background: linear-gradient(135deg, #ff6b6b, #ee5a5a); color: white; border-radius: 20px; text-decoration: none; font-size: 13px; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(238, 90, 90, 0.3); cursor: pointer; margin-top: 10px;';
     
-    // Update icon animation
     var icon = button.querySelector('i');
     if (icon) {
       icon.style.cssText = 'font-size: 14px; animation: heartbeat 1.5s ease-in-out infinite;';
     }
     
-    // Update span text with current count
     var span = button.querySelector('span');
-    if (span) {
-      span.textContent = likeCount.toLocaleString();
+    if (!span) {
+      span = document.createElement('span');
+      button.appendChild(span);
     }
+    span.textContent = '...'; // Loading
     
-    // Remove href
     button.removeAttribute('href');
+    
+    // Fetch current likes from server
+    fetch(API_URL)
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        span.textContent = data.total_likes.toLocaleString();
+      })
+      .catch(function() {
+        span.textContent = '0';
+      });
     
     // Click handler
     button.addEventListener('click', function(e) {
       e.preventDefault();
       e.stopPropagation();
       
-      // Increment count
-      likeCount++;
-      localStorage.setItem('blog_total_likes', likeCount.toString());
+      // Disable button temporarily
+      button.style.pointerEvents = 'none';
       
-      // Update span text
-      var s = button.querySelector('span');
-      if (s) {
-        s.textContent = likeCount.toLocaleString();
-      }
-      
-      // Click animation
-      button.style.transform = 'scale(0.9)';
-      setTimeout(function() {
-        button.style.transform = 'scale(1)';
-      }, 150);
-      
-      // Heart burst
-      createHeartBurst(button);
-      
-      // Tooltip
-      showTooltip(button, '❤️ +1');
-      
-      console.log('[Like Button] clicked, count:', likeCount);
+      // Send like to server
+      fetch(API_URL, { method: 'POST' })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          span.textContent = data.total_likes.toLocaleString();
+          showTooltip(button, '❤️ +1');
+          
+          // Click animation
+          button.style.transform = 'scale(0.9)';
+          setTimeout(function() {
+            button.style.transform = 'scale(1)';
+          }, 150);
+        })
+        .catch(function(err) {
+          console.error('[Like Button] error:', err);
+          showTooltip(button, '网络错误');
+        })
+        .finally(function() {
+          button.style.pointerEvents = 'auto';
+        });
     });
     
     // Hover effects
@@ -80,47 +88,8 @@
       button.style.boxShadow = '0 2px 8px rgba(238, 90, 90, 0.3)';
     });
     
-    console.log('[Like Button] initialized, count:', likeCount);
+    console.log('[Like Button] initialized');
     return true;
-  }
-  
-  // Heart burst effect
-  function createHeartBurst(element) {
-    var rect = element.getBoundingClientRect();
-    var centerX = rect.left + rect.width / 2;
-    var centerY = rect.top + rect.height / 2;
-    
-    for (var i = 0; i < 6; i++) {
-      var heart = document.createElement('i');
-      heart.className = 'fas fa-heart';
-      heart.style.cssText = 'position: fixed; left: ' + centerX + 'px; top: ' + centerY + 'px; color: #ff6b6b; font-size: 12px; pointer-events: none; z-index: 9999; opacity: 1;';
-      document.body.appendChild(heart);
-      
-      var angle = (i / 6) * Math.PI * 2;
-      var velocity = 50 + Math.random() * 30;
-      var vx = Math.cos(angle) * velocity;
-      var vy = Math.sin(angle) * velocity;
-      var opacity = 1;
-      var x = 0, y = 0;
-      
-      var animate = function() {
-        x += vx * 0.02;
-        y += vy * 0.02;
-        vy += 2;
-        opacity -= 0.02;
-        
-        heart.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
-        heart.style.opacity = opacity;
-        
-        if (opacity > 0) {
-          requestAnimationFrame(animate);
-        } else {
-          if (heart.parentNode) heart.parentNode.removeChild(heart);
-        }
-      };
-      
-      requestAnimationFrame(animate);
-    }
   }
   
   // Tooltip

@@ -1,0 +1,20 @@
+# Hexo generated & runtime files
+node_modules/
+public/
+db.json
+.deploy*/
+*.log
+likes.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Local secrets
+.env
+.env.*

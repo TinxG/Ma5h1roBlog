@@ -11,17 +11,17 @@
 
 nav:
   # Navigation bar logo image
-  logo:
+  logo: /img/avatar.jpg
   display_title: true
   display_post_title: true
   # Whether to fix navigation bar
   fixed: true
 
 menu:
-  Home: / || fas fa-home
-  Archives: /archives/ || fas fa-archive
-  Tags: /tags/ || fas fa-tags
-  Categories: /categories/ || fas fa-folder-open
+  主页: / || fas fa-home
+  档案: /archives/ || fas fa-archive
+  标签: /tags/ || fas fa-tags
+  分类: /categories/ || fas fa-folder-open
 
 # --------------------------------------
 # Code Blocks Settings
@@ -47,6 +47,8 @@ code_blocks:
 #   icon: link || the description || color
 social:
   fab fa-github: https://github.com/TinxG || Github || '#24292e'
+  fab fa-bilibili: https://space.bilibili.com/304673155 || Bilibili || '#FB7299'
+  fas fa-tv: https://bangumi.tv/user/682543 || Bangumi || '#F09199'
   # fas fa-envelope: mailto:xxxxxx@gmail.com || Email || '#4a7dbe'
 
 # --------------------------------------
@@ -56,8 +58,8 @@ social:
 favicon: /img/favicon.png
 
 avatar:
-  img: /img/butterfly-icon.png
-  effect: false
+  img: /img/avatar.jpg
+  effect: true
 
 # Disable all banner images
 disable_top_img: false
@@ -69,10 +71,10 @@ default_top_img:
 index_img: /img/blog_main_background.png
 
 # The banner image of archive page
-archive_img:
+archive_img: /img/misuzu_neko.png
 
 # Note: tag page, not tags page
-tag_img:
+tag_img: /img/misuzu_pointing.png
 
 # The banner image of tag page, you can set the banner image for each tag
 # Format:
@@ -80,7 +82,7 @@ tag_img:
 tag_per_img:
 
 # Note: category page, not categories page
-category_img:
+category_img: /img/misuzu_drawing.png
 
 # The banner image of category page, you can set the banner image for each category
 # Format:
@@ -88,7 +90,7 @@ category_img:
 category_per_img:
 
 # The background image of footer
-footer_img: false
+footer_img: /img/blog_main_background.png
 
 # Website Background
 # Can set it to color, image URL or an array containing colors and/or image URLs
@@ -102,7 +104,7 @@ cover:
   archives_enable: true
   # When cover is not set, the default cover is displayed
   default_cover:
-    # - xxx.jpg
+    - /img/article_default_background.png
 
 # Replace Broken Images
 error_img:
@@ -111,9 +113,9 @@ error_img:
 
 # A simple 404 page
 error_404:
-  enable: false
+  enable: true
   subtitle: 'Page Not Found'
-  background: /img/error-page.png
+  background: /img/misuzu_pointing.png
 
 post_meta:
   # Home Page
@@ -123,7 +125,7 @@ post_meta:
     # Choose: date / relative
     date_format: date
     categories: true
-    tags: false
+    tags: true
     label: true
   post:
     # Choose: left / center
@@ -149,7 +151,7 @@ index_top_img_height:
 
 # The subtitle on homepage
 subtitle:
-  enable: false
+  enable: true
   # Typewriter Effect
   effect: true
   # Customize typed.js
@@ -165,6 +167,7 @@ subtitle:
   source: false
   # If you close the typewriter effect, the subtitle will only show the first line of sub
   sub:
+    - 遠い春は、雪の下。
 
 # Article layout on the homepage
 # 1: Cover on the left, info on the right
@@ -174,7 +177,7 @@ subtitle:
 # 5: Info displayed on the cover
 # 6: Masonry layout - Cover on top, info on the bottom
 # 7: Masonry layout - Info displayed on the cover
-index_layout: 3
+index_layout: 6
 
 # Display the article introduction on homepage
 # 1: description
@@ -257,6 +260,15 @@ noticeOutdate:
 # --------------------------------------
 footer:
   nav:
+    - content:
+      - title: 致谢
+        item:
+          - title: Hexo
+            url: https://hexo.io/zh-cn/
+          - title: Butterfly
+            url: https://butterfly.js.org/
+          - title: Twikoo
+            url: https://twikoo.js.org/
   owner:
     enable: true
     since: 2025
@@ -264,7 +276,9 @@ footer:
   copyright:
     enable: true
     version: true
-  custom_text:
+  custom_text: |
+    <a href="https://beian.miit.gov.cn/" style="margin-right:20px"><img class="icp-icon" src="/img/icp_icon.png" style="margin-right:5px;vertical-align: middle;"><span>京ICP备2026021515号</span></a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=11010802048226" rel="noreferrer" target="_blank" style="margin-right=20px"><img class="police-icon" src="/img/police_icon.png" style="margin-right:5px;vertical-align: middle;"><span>京公网安备11010802048226号</span></a><br>
+    足が立つこの大地 櫻舞う
 
 # --------------------------------------
 # Aside Settings
@@ -474,8 +488,8 @@ math:
 search:
   # Choose: algolia_search / local_search / docsearch
   # leave it empty if you don't need search
-  use:
-  placeholder:
+  use: local_search
+  placeholder: 搜索文章...
 
   # Algolia Search
   algolia_search:
@@ -485,9 +499,9 @@ search:
   # Local Search
   local_search:
     # Preload the search data when the page loads.
-    preload: false
+    preload: true
     # Show top n results per article, show all results by setting to -1
-    top_n_per_article: 1
+    top_n_per_article: -1
     # Unescape html strings to the readable one.
     unescape: false
     # Enable pagination for search results
@@ -533,7 +547,7 @@ comments:
   # Leave it empty if you don't need comments
   # Choose: Disqus/Disqusjs/Livere/Gitalk/Valine/Waline/Utterances/Facebook Comments/Twikoo/Giscus/Remark42/Artalk
   # Format of two comments system : Disqus,Waline
-  use:
+  use: Twikoo
   # Display the comment name next to the button
   text: true
   # Lazyload: The comment system will be load when comment element enters the browser's viewport.
@@ -621,7 +635,7 @@ facebook_comments:
 # Twikoo
 # https://github.com/imaegoo/twikoo
 twikoo:
-  envId:
+  envId: https://www.ma5h1ro.site/twikoo
   region:
   # Use Twikoo visitor count as the page view count
   visitor: false
@@ -868,7 +882,7 @@ canvas_fluttering_ribbon:
 # canvas_nest
 # https://github.com/hustcc/canvas-nest.js
 canvas_nest:
-  enable: false
+  enable: true
   # Color of lines, default: '0,0,0'; RGB values: (R,G,B).(note: use ',' to separate.)
   color: '0,0,255'
   # The opacity of line (0~1)
@@ -876,8 +890,8 @@ canvas_nest:
   # The z-index property of the background
   zIndex: -1
   # The number of lines
-  count: 99
-  mobile: false
+  count: 117
+  mobile: true
 
 # Mouse click effects: fireworks
 fireworks:
@@ -892,14 +906,14 @@ click_heart:
 
 # Mouse click effects: words
 clickShowText:
-  enable: false
+  enable: true
   text:
-    # - I
-    # - LOVE
-    # - YOU
-  fontSize: 15px
+    - Sakura
+    - no
+    - Toki
+  fontSize: 45px
   random: false
-  mobile: false
+  mobile: true
 
 # --------------------------------------
 # Lightbox Settings

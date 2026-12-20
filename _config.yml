@@ -3,7 +3,7 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Ma5h1ro's Blog
+title: 樱花庄
 subtitle: '记录生活，分享技术'
 description: 'Ma5h1ro 的个人博客，分享技术、生活与思考'
 keywords: 'blog,技术,生活'
@@ -13,7 +13,7 @@ timezone: ''
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: http://example.com
+url: https://www.ma5h1ro.site
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -98,7 +98,16 @@ ignore:
 ## Themes: https://hexo.io/themes/
 theme: butterfly
 
+# Search
+search:
+  path: search.xml
+  field: post
+  content: true
+
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
-  type: ''
+  type: git
+  repo: https://github.com/TinxG/TinxG.github.io.git
+  branch: main
+  message: "Site updated: {{ now('YYYY-MM-DD HH:mm:ss') }}"
