@@ -55,7 +55,7 @@ social:
 # Image Settings
 # --------------------------------------
 
-favicon: /img/favicon.png
+favicon: /img/favicon.ico
 
 avatar:
   img: /img/avatar.jpg
@@ -277,7 +277,7 @@ footer:
     enable: true
     version: true
   custom_text: |
-    <a href="https://beian.miit.gov.cn/" style="margin-right:20px"><img class="icp-icon" src="/img/icp_icon.png" style="margin-right:5px;vertical-align: middle;"><span>京ICP备2026021515号</span></a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=11010802048226" rel="noreferrer" target="_blank" style="margin-right=20px"><img class="police-icon" src="/img/police_icon.png" style="margin-right:5px;vertical-align: middle;"><span>京公网安备11010802048226号</span></a><br>
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="margin-right:20px"><img class="icp-icon" src="/img/icp_icon.png" alt="" style="margin-right:5px;vertical-align: middle;"><span>京ICP备2026021515号</span></a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=11010802048226" rel="noreferrer" target="_blank" style="margin-right:20px"><img class="police-icon" src="/img/police_icon.png" alt="" style="margin-right:5px;vertical-align: middle;"><span>京公网安备11010802048226号</span></a><br>
     足が立つこの大地 櫻舞う
 
 # --------------------------------------
