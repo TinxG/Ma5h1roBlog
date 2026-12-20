@@ -22,6 +22,9 @@ menu:
   档案: /archives/ || fas fa-archive
   标签: /tags/ || fas fa-tags
   分类: /categories/ || fas fa-folder-open
+  应用||fas fa-th-large:
+    电信统复习: https://tinxg.github.io/signals_review/ || fas fa-wave-square
+    器件导论复习: https://tinxg.github.io/icdevice_review/ || fas fa-microchip
 
 # --------------------------------------
 # Code Blocks Settings
