@@ -1,4 +1,4 @@
-# 樱花庄 (Ma5h1ro's Blog)
+﻿# 樱花庄 (Ma5h1ro's Blog)
 
 基于 Hexo 7 + Butterfly 5 主题的个人博客源码仓库。
 
@@ -27,7 +27,7 @@ git commit -m "feat: add new post"
 git push
 
 # 4. 同步到自有服务器（不覆盖服务器 likes.json）
-.\scripts\sync-server.ps1 -KeyPath "<你的私钥路径.pem>"
+.\tools\sync-server.ps1 -KeyPath "<你的私钥路径.pem>"
 ```
 
 ## 目录说明
@@ -38,4 +38,4 @@ git push
 - `source/js/like-button.js`：点赞按钮交互脚本
 - `assets/unused_img/`：暂存但未发布到线上的原图素材
 - `api-server.js`：轻量点赞计数 API 服务（独立运行在服务器上）
-- `scripts/sync-server.ps1`：本地构建并通过 SSH 同步到服务器的脚本
+- `tools/sync-server.ps1`：本地构建并通过 SSH 同步到服务器的脚本
