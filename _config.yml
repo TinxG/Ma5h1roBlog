@@ -110,4 +110,4 @@ deploy:
   type: git
   repo: https://github.com/TinxG/TinxG.github.io.git
   branch: main
-  message: "Site updated: {{ now('YYYY-MM-DD HH:mm:ss') }}"
+  message: "chore: deploy site"
