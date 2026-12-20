@@ -7,7 +7,7 @@
 本项目采用 **本地统一开发，双端独立部署**：
 
 - **GitHub Pages (`TinxG.github.io`)**：推送到本仓库 `main` 分支后，由 `.github/workflows/deploy.yml` 自动构建并发布静态页面。
-- **自有域名 (`https://www.ma5h1ro.site`)**：由云服务器 Nginx 托管 `/home/ubuntu/blog/public`，与 GitHub 之间不再直接通信，通过本机 SSH 同步静态产物和点赞后端 `api-server.js`。
+- **自有域名 (`https://www.ma5h1ro.site`)**：由云服务器 Nginx 托管 `/var/www/ma5h1ro-blog`（保持 `/home/ubuntu` 为 `0700`），与 GitHub 之间不再直接通信，通过本机 SSH 同步静态产物和点赞后端 `api-server.js`。
 - **后端服务（服务器 PM2 管理）**：
   - `like-api`：`api-server.js`（监听 `127.0.0.1:3000`，数据文件 `likes.json`）
   - `twikoo-api`：Twikoo 评论/留言服务（监听 `127.0.0.1:8080`）

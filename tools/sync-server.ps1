@@ -3,7 +3,8 @@ param(
   [string]$KeyPath,
   [string]$Server = "ubuntu@82.156.186.40",
   [int]$Port = 22,
-  [string]$RemoteBlogDir = "/home/ubuntu/blog",
+  [string]$RemoteWebRoot = "/var/www/ma5h1ro-blog",
+  [string]$RemoteApiDir = "/home/ubuntu/blog",
   [switch]$SyncApi
 )
 
@@ -28,17 +29,33 @@ try {
     tar -czf $tmpTar -C public .
     if ($LASTEXITCODE -ne 0) { throw "tar pack failed" }
 
-    Write-Host "[3/3] Uploading and swapping remote public/..."
+    Write-Host "[3/3] Uploading and syncing $RemoteWebRoot..."
     scp -i $KeyPath -P $Port -o BatchMode=yes $tmpTar "${Server}:/tmp/ma5h1ro-public.tar.gz"
     if ($LASTEXITCODE -ne 0) { throw "scp public archive failed" }
 
-    $remoteSwap = "set -e; rm -rf $RemoteBlogDir/public.new; mkdir -p $RemoteBlogDir/public.new; tar -xzf /tmp/ma5h1ro-public.tar.gz -C $RemoteBlogDir/public.new; rm -f /tmp/ma5h1ro-public.tar.gz; rm -rf $RemoteBlogDir/public.bak; if [ -d $RemoteBlogDir/public ]; then mv $RemoteBlogDir/public $RemoteBlogDir/public.bak; fi; mv $RemoteBlogDir/public.new $RemoteBlogDir/public"
-    ssh -i $KeyPath -p $Port -o BatchMode=yes $Server $remoteSwap
-    if ($LASTEXITCODE -ne 0) { throw "remote swap failed" }
+    $remoteScript = @"
+set -e
+rm -rf /tmp/ma5h1ro-public.new
+mkdir -p /tmp/ma5h1ro-public.new
+tar -xzf /tmp/ma5h1ro-public.tar.gz -C /tmp/ma5h1ro-public.new
+rm -f /tmp/ma5h1ro-public.tar.gz
+find /tmp/ma5h1ro-public.new -type d -exec chmod 755 {} +
+find /tmp/ma5h1ro-public.new -type f -exec chmod 644 {} +
+mkdir -p "$RemoteWebRoot"
+if command -v rsync >/dev/null 2>&1; then
+  rsync -a --delete /tmp/ma5h1ro-public.new/ "$RemoteWebRoot/"
+else
+  find "$RemoteWebRoot" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+  cp -a /tmp/ma5h1ro-public.new/. "$RemoteWebRoot/"
+fi
+rm -rf /tmp/ma5h1ro-public.new
+"@
+    $remoteScript | ssh -i $KeyPath -p $Port -o BatchMode=yes $Server "tr -d '\r' | bash -s"
+    if ($LASTEXITCODE -ne 0) { throw "remote web root sync failed" }
 
     if ($SyncApi) {
       Write-Host "[+] Syncing api-server.js and restarting like-api..."
-      scp -i $KeyPath -P $Port -o BatchMode=yes api-server.js "${Server}:${RemoteBlogDir}/api-server.js"
+      scp -i $KeyPath -P $Port -o BatchMode=yes api-server.js "${Server}:${RemoteApiDir}/api-server.js"
       if ($LASTEXITCODE -ne 0) { throw "scp api-server.js failed" }
       ssh -i $KeyPath -p $Port -o BatchMode=yes $Server "~/.npm-global/bin/pm2 restart like-api"
       if ($LASTEXITCODE -ne 0) { throw "pm2 restart failed" }
